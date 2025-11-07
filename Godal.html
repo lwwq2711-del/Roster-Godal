@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Godal - روستر تیم</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            margin: 0;
+            padding: 20px;
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo-placeholder {
+            width: 200px;
+            height: 100px;
+            background: linear-gradient(135deg, #ff8a00, #e52e71);
+            margin: 0 auto;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            margin: 15px 0 30px 0;
+        }
+        .roster-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        .roster-table th {
+            background: linear-gradient(135deg, #ff8a00, #e52e71);
+            padding: 15px;
+            text-align: center;
+        }
+        .roster-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .add-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            flex: 1;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ffd700;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        button {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .delete-btn {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        .rank-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .rank-1 { background: #808080; color: white; }
+        .rank-2 { background: #964B00; color: white; }
+        .rank-3 { background: #C0C0C0; color: black; }
+        .rank-4 { background: #FFD700; color: black; }
+        .rank-5 { background: #00FF00; color: black; }
+        .rank-6 { background: #0000FF; color: white; }
+        .rank-7 { background: #800080; color: white; }
+        .rank-8 { background: #FF00FF; color: white; }
+        .rank-9 { background: #FFA500; color: black; }
+        .rank-10 { background: #FF0000; color: white; }
+        .rank-11 { background: #8B0000; color: white; }
+        .rank-12 { background: #2F4F4F; color: white; }
+        .rank-13 { background: #000000; color: white; }
+        .rank-14 { background: #FF4500; color: white; }
+        .rank-15 { background: linear-gradient(135deg, #FF0000, #0000FF); color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- لوگو -->
+        <div class="logo-container">
+            <div class="logo-placeholder">
+                لوگوی تیم
+            </div>
+            <h1>🎮 روستر تیم Godal 🎮</h1>
+        </div>
+        
+        <!-- جدول روستر -->
+        <table class="roster-table">
+            <thead>
+                <tr>
+                    <th>نام بازیکن</th>
+                    <th>رنک</th>
+                    <th>مسل</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody id="roster-body">
+                <!-- اطلاعات اینجا نمایش داده می‌شود -->
+            </tbody>
+        </table>
+
+        <!-- فرم ورود اطلاعات -->
+        <div class="add-form">
+            <h3>➕ اضافه کردن بازیکن جدید</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>نام بازیکن:</label>
+                    <input type="text" id="playerName" placeholder="مثال: Player1">
+                </div>
+                <div class="form-group">
+                    <label>رنک:</label>
+                    <select id="playerRank">
+                        <option value="1">Aday (رنک 1)</option>
+                        <option value="2">Biravuc (رنک 2)</option>
+                        <option value="3">Mahalleli (رنک 3)</option>
+                        <option value="4">Prenses (رنک 4)</option>
+                        <option value="5">Ayakci (رنک 5)</option>
+                        <option value="6">Tetikci (رنک 6)</option>
+                        <option value="7">Koruyucu (رنک 7)</option>
+                        <option value="8">Cukurlu (رنک 8)</option>
+                        <option value="9">Sokak Beyi (رنک 9)</option>
+                        <option value="10">Komutani (رنک 10)</option>
+                        <option value="11">Kardas (رنک 11)</option>
+                        <option value="12">Reis (رنک 12)</option>
+                        <option value="13">Leader (رنک 13)</option>
+                        <option value="14">Baba (رنک 14)</option>
+                        <option value="15">Founder (رنک 15)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>مسل:</label>
+                    <input type="text" id="playerWeapon" placeholder="مثال: AK47, M4, AWP">
+                </div>
+            </div>
+            <button onclick="addPlayer()">اضافه کردن به روستر</button>
+        </div>
+    </div>
+
+    <script>
+        // تابع برای اضافه کردن بازیکن جدید
+        function addPlayer() {
+            const name = document.getElementById('playerName').value;
+            const rank = document.getElementById('playerRank').value;
+            const weapon = document.getElementById('playerWeapon').value;
+
+            if (name && weapon) {
+                const rosterBody = document.getElementById('roster-body');
+                const newRow = document.createElement('tr');
+                
+                const rankNames = {
+                    '1': 'Aday', '2': 'Biravuc', '3': 'Mahalleli', '4': 'Prenses',
+                    '5': 'Ayakci', '6': 'Tetikci', '7': 'Koruyucu', '8': 'Cukurlu',
+                    '9': 'Sokak Beyi', '10': 'Komutani', '11': 'Kardas', '12': 'Reis',
+                    '13': 'Leader', '14': 'Baba', '15': 'Founder'
+                };
+
+                const rankText = rankNames[rank];
+                const rankClass = `rank-badge rank-${rank}`;
+
+                newRow.innerHTML = `
+                    <td>${name}</td>
+                    <td><span class="${rankClass}">${rankText}</span></td>
+                    <td>${weapon}</td>
+                    <td>
+                        <button class="delete-btn" onclick="deletePlayer(this)">حذف</button>
+                    </td>
+                `;
+                
+                rosterBody.appendChild(newRow);
+                
+                // پاک کردن فرم
+                document.getElementById('playerName').value = '';
+                document.getElementById('playerWeapon').value = '';
+                
+            } else {
+                alert('لطفاً نام و مسل را وارد کنید!');
+            }
+        }
+
+        // تابع برای حذف بازیکن
+        function deletePlayer(button) {
+            const row = button.parentElement.parentElement;
+            row.remove();
+        }
+    </script>
+</body>
+</html>
+<script>
+    // بارگذاری اطلاعات از حافظه مرورگر
+    let players = JSON.parse(localStorage.getItem('godalRoster')) || [];
+
+    // تابع برای نمایش بازیکنان
+    function displayPlayers() {
+        const rosterBody = document.getElementById('roster-body');
+        rosterBody.innerHTML = '';
+
+        players.forEach((player, index) => {
+            const newRow = document.createElement('tr');
+            const rankClass = `rank-badge rank-${player.rank}`;
+            
+            newRow.innerHTML = `
+                <td>${player.name}</td>
+                <td><span class="${rankClass}">${player.rankText}</span></td>
+                <td>
+                    <button class="delete-btn" onclick="deletePlayer(${index})">حذف</button>
+                </td>
+            `;
+            
+            rosterBody.appendChild(newRow);
+        });
+    }
+
+    // تابع برای اضافه کردن بازیکن جدید
+    function addPlayer() {
+        const name = document.getElementById('playerName').value;
+        const rank = document.getElementById('playerRank').value;
+
+        if (name) {
+            const rankNames = {
+                '1': 'Aday', '2': 'Biravuc', '3': 'Mahalleli', '4': 'Prenses',
+                '5': 'Ayakci', '6': 'Tetikci', '7': 'Koruyucu', '8': 'Cukurlu',
+                '9': 'Sokak Beyi', '10': 'Komutani', '11': 'Kardas', '12': 'Reis',
+                '13': 'Leader', '14': 'Baba', '15': 'Founder'
+            };
+
+            const newPlayer = {
+                name: name,
+                rank: rank,
+                rankText: rankNames[rank]
+            };
+
+            players.push(newPlayer);
+            localStorage.setItem('godalRoster', JSON.stringify(players));
+            displayPlayers();
+            
+            // پاک کردن فرم
+            document.getElementById('playerName').value = '';
+            
+        } else {
+            alert('لطفاً نام بازیکن را وارد کنید!');
+        }
+    }
+
+    // تابع برای حذف بازیکن
+    function deletePlayer(index) {
+        if (confirm('آیا از حذف این بازیکن مطمئن هستید؟')) {
+            players.splice(index, 1);
+            localStorage.setItem('godalRoster', JSON.stringify(players));
+            displayPlayers();
+        }
+    }
+
+    // نمایش بازیکنان هنگام بارگذاری صفحه
+    displayPlayers();
+</script>
